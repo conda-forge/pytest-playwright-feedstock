@@ -12,7 +12,7 @@ source:
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 0
+  number: 1
 
 requirements:
   host:
@@ -23,15 +23,20 @@ requirements:
   run:
     - python >={{ python_min }}
     - playwright-python >=1.18
-    - pytest >=6.2.4,<10.0.0
+    - pytest >=7.0.0,<10.0.0
     - pytest-base-url >=1.0.0,<3.0.0
-    - python-slugify >=6.0.0,<9.0.0
+    - python-slugify >=6.0.0,<10.0.0
 
 test:
   imports:
     - pytest_playwright
+    - pytest_playwright.pytest_playwright
+  files:
+    - test_plugin.py
   commands:
     - pip check
+    - pytest --help
+    - pytest -q test_plugin.py --base-url=http://example.invalid -W error::DeprecationWarning
   requires:
     - python {{ python_min }}
     - pip
